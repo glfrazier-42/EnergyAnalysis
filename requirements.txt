@@ -1,0 +1,4 @@
+sense_energy
+matplotlib
+requests
+scipy

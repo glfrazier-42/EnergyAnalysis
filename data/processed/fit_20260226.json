@@ -1,0 +1,54 @@
+{
+  "generated": "2026-02-26",
+  "label": "Baseline: pre-outdoor-unit-replacement",
+  "data_range": {
+    "start": "2025-11-15",
+    "end": "2026-01-31",
+    "days": 78
+  },
+  "models": {
+    "linear": {
+      "form": "kwh = slope * temp + intercept",
+      "parameters": {
+        "slope": -6.445026921947259,
+        "intercept": 372.5912104537555
+      },
+      "r_squared": 0.9073973840629584
+    },
+    "exponential": {
+      "form": "kwh = a * exp(-b * temp) + c",
+      "parameters": {
+        "a": 549.2613388169176,
+        "b": 0.02715800287341398,
+        "c": -73.0035911659723
+      },
+      "r_squared": 0.9349021893027768,
+      "interpretation": {
+        "c": "base load (warm-day asymptote, kWh/day)",
+        "a": "HVAC scaling factor (kWh)",
+        "b": "decay rate (per \u00b0F \u2014 higher means steeper cold response)"
+      }
+    }
+  },
+  "base_load_kwh": null,
+  "summary_stats": {
+    "2025-11": {
+      "total_kwh": 1417.1985169999998,
+      "days": 16,
+      "avg_daily_kwh": 88.57490731249999,
+      "total_hdd": 338.1
+    },
+    "2025-12": {
+      "total_kwh": 4675.57475,
+      "days": 31,
+      "avg_daily_kwh": 150.82499193548387,
+      "total_hdd": 978.7
+    },
+    "2026-01": {
+      "total_kwh": 5900.976350999999,
+      "days": 31,
+      "avg_daily_kwh": 190.35407583870966,
+      "total_hdd": 1104.8999999999999
+    }
+  }
+}

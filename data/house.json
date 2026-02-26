@@ -1,0 +1,73 @@
+{
+  "location": {
+    "address_zip": "20777",
+    "city": "Highland",
+    "state": "MD",
+    "coordinates": {
+      "latitude": 39.18,
+      "longitude": -76.96
+    },
+    "elevation_m": 156,
+    "weather_source": "Open-Meteo archive API"
+  },
+  "utility": {
+    "electric_provider": "BGE",
+    "rate_kwh_usd": null,
+    "notes": "Rate not yet determined"
+  },
+  "hvac": [
+    {
+      "id": "hvac_upstairs",
+      "zone": "Upstairs",
+      "type": "unknown",
+      "make": null,
+      "installed": null,
+      "notes": "Details not yet documented. This system was NOT replaced in November 2025."
+    },
+    {
+      "id": "hvac_ground_basement",
+      "zone": "Ground floor and basement",
+      "type": "heat_pump",
+      "make": "Goodman",
+      "installed": "2025-11-13",
+      "replaced_from": "propane_furnace",
+      "rated_min_temp_f": 5,
+      "aux_heat_threshold_f": 20,
+      "aux_heat_type": "resistive_strip",
+      "thermostat": {
+        "make": "Daikin",
+        "app": "SkyportHome",
+        "api_available": false,
+        "notes": "App is unreliable. Daikin Open API feature exists but unexplored."
+      },
+      "known_issues": [
+        {
+          "description": "Undiagnosed performance problem with outdoor unit",
+          "status": "pending_replacement",
+          "notes": "Contractors replacing outdoor unit. All data before replacement is baseline."
+        }
+      ]
+    }
+  ],
+  "monitoring": {
+    "sense": {
+      "type": "whole_home_electricity",
+      "device_count": 48,
+      "notes": "Monitors total household usage. Cannot distinguish between the two HVAC systems without per-device identification in Sense."
+    }
+  },
+  "other_major_loads": [
+    {
+      "name": "Electric Water Heater",
+      "sense_detected": true
+    },
+    {
+      "name": "EV Charger",
+      "sense_detected": true
+    },
+    {
+      "name": "Well Pump",
+      "sense_detected": true
+    }
+  ]
+}
