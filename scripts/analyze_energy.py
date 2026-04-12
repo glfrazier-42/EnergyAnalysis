@@ -5,6 +5,7 @@ and produces a summary report with regression analysis, temperature bins,
 and CSV output for further analysis.
 """
 
+import re
 from pathlib import Path
 
 from energy.sense_data import load_all_months
@@ -16,6 +17,20 @@ from energy.charts import plot_scatter_with_regression, plot_temperature_bins, p
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = PROJECT_ROOT / 'data'
 RESULTS_DIR = PROJECT_ROOT / 'results'
+
+# Pattern for sequential fit files: fit_001.json, fit_002.json, etc.
+_FIT_PATTERN = re.compile(r'^fit_(\d{3})\.json$')
+
+
+def _next_fit_path(processed_dir):
+    """Return the next available fit_NNN.json path in processed_dir."""
+    numbers = []
+    for f in processed_dir.glob('fit_*.json'):
+        m = _FIT_PATTERN.match(f.name)
+        if m:
+            numbers.append(int(m.group(1)))
+    next_num = max(numbers, default=0) + 1
+    return processed_dir / f'fit_{next_num:03d}.json'
 
 
 def print_report(results, merged):
@@ -133,11 +148,9 @@ def main():
     print(f"Full range CSV saved to {csv_all}")
 
     # Save analysis parameters to data/processed/ for archival
-    from datetime import date
     processed_dir = DATA_DIR / 'processed'
     processed_dir.mkdir(exist_ok=True)
-    json_name = f"fit_{date.today().strftime('%Y%m%d')}.json"
-    json_path = processed_dir / json_name
+    json_path = _next_fit_path(processed_dir)
     write_analysis_json(results, merged_post_install, json_path,
                         label='Baseline: pre-outdoor-unit-replacement')
     print(f"Analysis parameters saved to {json_path}")

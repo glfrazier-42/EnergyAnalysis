@@ -6,8 +6,11 @@
     "end": "2026-01-31",
     "days": 78
   },
+  "base_load_kwh": null,
+  "best_model": "cubic",
   "models": {
     "linear": {
+      "name": "Linear regression",
       "form": "kwh = slope * temp + intercept",
       "parameters": {
         "slope": -6.445026921947259,
@@ -16,21 +19,47 @@
       "r_squared": 0.9073973840629584
     },
     "exponential": {
-      "form": "kwh = a * exp(-b * temp) + c",
+      "name": "Exponential (pinned base load)",
+      "form": "kwh = a * exp(-b * temp) + base_load",
       "parameters": {
-        "a": 549.2613388169176,
-        "b": 0.02715800287341398,
-        "c": -73.0035911659723
+        "a": 535.5492688666014,
+        "b": 0.05209439135671795,
+        "base_load": 50.0
       },
-      "r_squared": 0.9349021893027768,
-      "interpretation": {
-        "c": "base load (warm-day asymptote, kWh/day)",
-        "a": "HVAC scaling factor (kWh)",
-        "b": "decay rate (per \u00b0F \u2014 higher means steeper cold response)"
-      }
+      "r_squared": 0.9131545840077363
+    },
+    "power_law": {
+      "name": "Power law (pinned base load)",
+      "form": "kwh = a * (65 - temp)^n + base_load",
+      "parameters": {
+        "a": 0.10517655471517921,
+        "n": 1.9799980363010676,
+        "base_load": 50.0
+      },
+      "r_squared": 0.933459418435697
+    },
+    "quadratic": {
+      "name": "Quadratic polynomial",
+      "form": "kwh = c0 + c1*temp + c2*temp^2",
+      "parameters": {
+        "c0": 451.4174557490584,
+        "c1": -11.884386189128616,
+        "c2": 0.0846003722331074
+      },
+      "r_squared": 0.9340335022476353
+    },
+    "cubic": {
+      "name": "Cubic polynomial",
+      "form": "kwh = c0 + c1*temp + c2*temp^2 + c3*temp^3",
+      "parameters": {
+        "c0": 488.44861919801644,
+        "c1": -16.19869636128373,
+        "c2": 0.23120431621471094,
+        "c3": -0.001515688312328774
+      },
+      "r_squared": 0.9351590646776482
     }
   },
-  "base_load_kwh": null,
   "summary_stats": {
     "2025-11": {
       "total_kwh": 1417.1985169999998,

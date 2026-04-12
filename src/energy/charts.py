@@ -9,11 +9,9 @@ from pathlib import Path
 
 # Colors and styles for model curves, in a consistent order.
 _MODEL_STYLES = {
-    'linear':      {'color': '#2c3e50', 'linestyle': '--',      'linewidth': 1,   'alpha': 0.4},
-    'exponential': {'color': '#8e44ad', 'linestyle': '-',       'linewidth': 1.8, 'alpha': 0.8},
-    'power_law':   {'color': '#16a085', 'linestyle': (0,(5,2)), 'linewidth': 1.8, 'alpha': 0.8},
-    'quadratic':   {'color': '#c0392b', 'linestyle': '-.',      'linewidth': 1.8, 'alpha': 0.8},
-    'cubic':       {'color': '#2980b9', 'linestyle': (0,(1,2)), 'linewidth': 1.8, 'alpha': 0.8},
+    'linear':    {'color': '#2c3e50', 'linestyle': '--',      'linewidth': 1,   'alpha': 0.4},
+    'power_law': {'color': '#8e44ad', 'linestyle': '-',       'linewidth': 2,   'alpha': 0.85},
+    'quadratic': {'color': '#c0392b', 'linestyle': (0,(5,2)), 'linewidth': 1.5, 'alpha': 0.7},
 }
 
 

@@ -1,6 +1,6 @@
 # CLAUDE.md — Project Prompt for EnergyAnalysis
 
-Read `../PracticalClaude/CLAUDE.md` first for default directives. Then read this file. This file adds to and overrides those defaults for this project.
+Read `../HighlandControl/CLAUDE.md` first for default directives. Then read this file. This file adds to and overrides those defaults for this project.
 
 ## What This Project Is
 

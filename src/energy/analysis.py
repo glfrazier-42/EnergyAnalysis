@@ -134,25 +134,6 @@ def fit_models(temps, kwhs, base_load):
     bl = base_load if base_load is not None else 50.0
     results = {}
 
-    # --- Exponential: kwh = a * exp(-b * temp) + base_load ---
-    try:
-        def exp_model(temp, a, b):
-            return a * np.exp(-b * temp) + bl
-
-        a0 = max(y) - bl
-        popt, _ = curve_fit(exp_model, x, y, p0=[a0, 0.05], maxfev=10000)
-        a, b = popt
-        r2 = _r_squared(y, exp_model(x, a, b))
-        results['exponential'] = {
-            'name': 'Exponential (pinned base load)',
-            'form': 'kwh = a * exp(-b * temp) + base_load',
-            'parameters': {'a': float(a), 'b': float(b), 'base_load': float(bl)},
-            'r_squared': r2,
-            'predict': lambda t, _a=a, _b=b, _bl=bl: float(_a * np.exp(-_b * t) + _bl),
-        }
-    except (RuntimeError, ValueError):
-        pass
-
     # --- Power law: kwh = a * (65 - temp)^n + base_load ---
     try:
         def power_model(temp, a, n):
@@ -182,22 +163,6 @@ def fit_models(temps, kwhs, base_load):
             'name': 'Quadratic polynomial',
             'form': 'kwh = c0 + c1*temp + c2*temp^2',
             'parameters': {'c0': c0, 'c1': c1, 'c2': c2},
-            'r_squared': r2,
-            'predict': lambda t, _p=poly: float(_p(t)),
-        }
-    except (np.linalg.LinAlgError, ValueError):
-        pass
-
-    # --- Cubic: kwh = c0 + c1*temp + c2*temp^2 + c3*temp^3 ---
-    try:
-        coeffs = np.polyfit(x, y, 3)
-        poly = np.poly1d(coeffs)
-        r2 = _r_squared(y, poly(x))
-        c3, c2, c1, c0 = [float(c) for c in coeffs]
-        results['cubic'] = {
-            'name': 'Cubic polynomial',
-            'form': 'kwh = c0 + c1*temp + c2*temp^2 + c3*temp^3',
-            'parameters': {'c0': c0, 'c1': c1, 'c2': c2, 'c3': c3},
             'r_squared': r2,
             'predict': lambda t, _p=poly: float(_p(t)),
         }
